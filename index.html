@@ -524,10 +524,21 @@
           <input name="email" type="email" value="aigerim@nota-esep.example" autocomplete="off" required autofocus />
         </label>
         <label>
+          ИИН
+          <input name="iin" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" value="950623350010" autocomplete="off" required />
+        </label>
+        <label>
+          ФИО
+          <input name="fullname" value="Айгерим Сейткали" autocomplete="off" />
+        </label>
+        <label>
           Пароль
           <input name="password" type="password" value="demo-demo" autocomplete="off" />
         </label>
-        <p class="note">Это демо: пароль не проверяется и никуда не отправляется.</p>
+        <p class="note">
+          Это демо: пароль не проверяется и никуда не отправляется. Почта, ИИН и ФИО попадают в токен, по ним AI-Dana
+          узнаёт посетителя. ИИН выдуманный, но с верной контрольной цифрой.
+        </p>
         <div class="actions">
           <button type="submit" class="submit">Войти</button>
           <button type="button" class="quiet" data-close>Отмена</button>
