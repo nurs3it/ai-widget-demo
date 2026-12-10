@@ -71,6 +71,7 @@
         font: 600 24px/1 var(--serif);
         text-decoration: none;
         letter-spacing: -0.01em;
+        white-space: nowrap;
       }
       .brand span {
         color: var(--brass);
@@ -88,6 +89,116 @@
       }
       .links a:hover {
         opacity: 1;
+      }
+      /* Вход в кабинет: имитация, см. auth.js */
+      .account {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 15px;
+      }
+      .account button,
+      dialog button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+      }
+      .enter {
+        padding: 9px 18px;
+        border-radius: 8px;
+        background: var(--brass);
+        color: var(--forest);
+        font-weight: 600;
+        transition: background-color 0.15s;
+      }
+      .enter:hover {
+        background: #e6d9b6;
+      }
+      .who {
+        font-family: var(--serif);
+        max-width: 34ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .quiet {
+        padding: 9px 0;
+        background: none;
+        color: inherit;
+        opacity: 0.78;
+        transition: opacity 0.15s;
+      }
+      .quiet:hover {
+        opacity: 1;
+      }
+      :focus-visible {
+        outline: 2px solid var(--brass);
+        outline-offset: 3px;
+      }
+      dialog {
+        width: min(420px, 100% - 32px);
+        padding: 32px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: rgb(16 41 31 / 0.72);
+      }
+      dialog h2 {
+        font: 500 30px/1.1 var(--serif);
+        letter-spacing: -0.01em;
+        margin: 0 0 24px;
+      }
+      dialog label {
+        display: block;
+        font-size: 14px;
+        color: var(--ink-soft);
+        margin-bottom: 16px;
+      }
+      dialog input {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        padding: 12px 14px;
+        font: inherit;
+        color: var(--ink);
+        background: var(--paper-deep);
+        border: 0;
+        border-radius: 8px;
+      }
+      dialog :focus-visible {
+        outline-color: var(--forest-2);
+        outline-offset: 2px;
+      }
+      dialog .note {
+        font-size: 14px;
+        color: var(--ink-soft);
+        margin: 4px 0 24px;
+      }
+      dialog .actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      dialog .submit {
+        padding: 12px 22px;
+        border-radius: 8px;
+        background: var(--forest);
+        color: var(--paper);
+        font-weight: 600;
+        transition: background-color 0.15s;
+      }
+      dialog .submit:hover {
+        background: var(--forest-2);
+      }
+      dialog .quiet {
+        color: var(--ink-soft);
+        opacity: 1;
+      }
+      dialog .quiet:hover {
+        color: var(--ink);
       }
       .hero-grid {
         display: grid;
@@ -264,6 +375,13 @@
         .links {
           display: none;
         }
+        .account {
+          margin-left: auto;
+          min-width: 0;
+        }
+        .who {
+          max-width: 30vw;
+        }
         .hero-grid,
         .services,
         .contact {
@@ -287,6 +405,9 @@
           <a href="#services">Услуги</a>
           <a href="#facts">О нас</a>
           <a href="#contact">Контакты</a>
+        </div>
+        <div class="account" id="account">
+          <button type="button" class="enter">Войти</button>
         </div>
       </nav>
 
@@ -394,9 +515,35 @@
       </div>
     </footer>
 
+    <!-- Имитация входа: токен в localStorage, см. auth.js -->
+    <dialog id="login" aria-labelledby="login-title">
+      <form>
+        <h2 id="login-title">Вход в кабинет</h2>
+        <label>
+          Почта
+          <input name="email" type="email" value="aigerim@nota-esep.example" autocomplete="off" required autofocus />
+        </label>
+        <label>
+          Пароль
+          <input name="password" type="password" value="demo-demo" autocomplete="off" />
+        </label>
+        <p class="note">Это демо: пароль не проверяется и никуда не отправляется.</p>
+        <div class="actions">
+          <button type="submit" class="submit">Войти</button>
+          <button type="button" class="quiet" data-close>Отмена</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="auth.js" defer></script>
+
     <!-- Виджет AI-Dana -->
     <script src="https://cdn.jsdelivr.net/npm/@dsrcjs/ai-widget@1/dist/ai-dana-chat.js" defer></script>
     <!-- Временно: бэкенд по IP во внутренней сети, пока не заработал домен dev-ai.kgd.gov.kz -->
-    <ai-dana-chat api-url="https://dev-ai-dana.kgd.gov.kz" launcher lang="ru"></ai-dana-chat>
+    <ai-dana-chat
+      site-key="jjylu1vnE_ZpAvQAzmFp91PATTudTkmt"
+      api-url="https://dev-ai-dana.kgd.gov.kz"
+      launcher
+      lang="ru"
+    ></ai-dana-chat>
   </body>
 </html>
