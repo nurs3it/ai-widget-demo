@@ -108,10 +108,9 @@
     location.reload();
   });
 
-  // Свойства задаются после регистрации элемента: до неё их затёрли бы поля класса
+  // Свойство задаётся после регистрации элемента: до неё его затёрли бы поля класса
   customElements.whenDefined('ai-dana-chat').then(() => {
     const chat = document.querySelector('ai-dana-chat');
     chat.getAuthToken = () => session()?.token ?? null;
-    chat.onSignIn = open;
   });
 })();
